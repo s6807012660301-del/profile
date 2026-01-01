@@ -1,0 +1,1081 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professional Portfolio - Myat Thiha Thu(Mitch)</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f0f0f 0%, #2d2d2d 25%, #1a1a1a 50%, #3a3a3a 75%, #0a0a0a 100%);
+            background-attachment: fixed;
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        html, body {
+            height: 100%;
+            scroll-behavior: smooth;
+        }
+
+        .main-wrapper {
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px 0;
+            z-index: 1000;
+            animation: slideDown 0.8s ease-out;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff 0%, #a0a0a0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: #cccccc;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link i {
+            font-size: 14px;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #ffffff, #888888);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #ffffff;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            color: #ffffff;
+        }
+
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8) rotateY(20deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotateY(0deg);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px) rotateZ(-5deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0) rotateZ(0deg);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px) rotateZ(5deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0) rotateZ(0deg);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+            }
+            50% {
+                transform: scale(1.02);
+                box-shadow: 0 0 40px rgba(255, 255, 255, 0.4);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(255, 255, 255, 0.5);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 100px 20px 60px;
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            padding: 80px 20px;
+            animation: fadeIn 1.2s ease-out;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        .profile-picture {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 0 auto 40px;
+            border: 6px solid #ffffff;
+            box-shadow: 0 0 60px rgba(255, 255, 255, 0.4);
+            overflow: hidden;
+            position: relative;
+            animation: scaleIn 1s ease-out, float 6s ease-in-out infinite 1s;
+            background: linear-gradient(135deg, #1a1a1a, #0d0d0d);
+        }
+
+        .profile-picture img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-picture::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: rotate 3s linear infinite;
+        }
+
+        .name {
+            font-size: 56px;
+            font-weight: 900;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #ffffff 0%, #888888 50%, #ffffff 100%);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease-out 0.3s backwards, gradientShift 3s ease infinite;
+            letter-spacing: -2px;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .title {
+            font-size: 22px;
+            color: #cccccc;
+            font-weight: 300;
+            animation: fadeInUp 1s ease-out 0.5s backwards;
+            letter-spacing: 1px;
+        }
+
+        /* Section Styles */
+        .section {
+            margin-bottom: 80px;
+            animation: fadeInUp 1s ease-out backwards;
+            scroll-margin-top: 100px;
+        }
+
+        .section:nth-child(odd) .card {
+            animation: slideInLeft 0.8s ease-out backwards;
+        }
+
+        .section:nth-child(even) .card {
+            animation: slideInRight 0.8s ease-out backwards;
+        }
+
+        .section-title {
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: #ffffff;
+            letter-spacing: -1px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #ffffff, transparent);
+            animation: expandWidth 0.8s ease-out;
+        }
+
+        @keyframes expandWidth {
+            from {
+                width: 0;
+            }
+            to {
+                width: 80px;
+            }
+        }
+
+        .section-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ffffff 0%, #777777 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: #000000;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .section:hover .section-icon {
+            transform: rotate(360deg) scale(1.2);
+            animation: none;
+        }
+
+        /* Card Styles */
+        .card {
+            background: linear-gradient(135deg, rgba(30, 30, 30, 0.9) 0%, rgba(15, 15, 15, 0.9) 100%);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 35px;
+            margin-bottom: 25px;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 20px;
+            padding: 2px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.1));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .card:hover::after {
+            opacity: 1;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 255, 255, 0.2);
+        }
+
+        .card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #ffffff;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card h3 i {
+            color: #888888;
+            font-size: 20px;
+        }
+
+        .card p {
+            color: #cccccc;
+            margin-bottom: 10px;
+            line-height: 1.8;
+        }
+
+        .card-meta {
+            color: #999999;
+            font-size: 14px;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .skill-card {
+            background: linear-gradient(135deg, #ffffff 0%, #d0d0d0 100%);
+            color: #000000;
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 17px;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+
+        .skill-card:nth-child(1) { animation-delay: 0.1s; }
+        .skill-card:nth-child(2) { animation-delay: 0.2s; }
+        .skill-card:nth-child(3) { animation-delay: 0.3s; }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .skill-card:hover::before {
+            opacity: 1;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px) scale(1.08) rotate(2deg);
+            box-shadow: 0 20px 50px rgba(255, 255, 255, 0.4);
+            border-color: #000000;
+        }
+
+        .skill-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            display: block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .skill-card:nth-child(2) .skill-icon {
+            animation-delay: 0.5s;
+        }
+
+        .skill-card:nth-child(3) .skill-icon {
+            animation-delay: 1s;
+        }
+
+        /* Contact Grid */
+        .contact-grid {
+            display: grid;
+            gap: 25px;
+        }
+
+        .contact-item {
+            background: linear-gradient(135deg, rgba(30, 30, 30, 0.9) 0%, rgba(15, 15, 15, 0.9) 100%);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+
+        .contact-item:nth-child(1) { animation-delay: 0.1s; }
+        .contact-item:nth-child(2) { animation-delay: 0.2s; }
+        .contact-item:nth-child(3) { animation-delay: 0.3s; }
+        .contact-item:nth-child(4) { animation-delay: 0.4s; }
+
+        .contact-item:hover {
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateX(15px) scale(1.03);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 255, 255, 0.2);
+        }
+
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #ffffff 0%, #aaaaaa 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: #000000;
+            flex-shrink: 0;
+            transition: all 0.4s ease;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .contact-item:hover .contact-icon {
+            transform: rotate(360deg) scale(1.2);
+            animation: none;
+        }
+
+        .contact-text {
+            flex: 1;
+        }
+
+        .contact-label {
+            font-size: 13px;
+            color: #999999;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .contact-value {
+            font-size: 19px;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* Comments Section */
+        .comments-wrapper {
+            background: linear-gradient(135deg, rgba(20, 20, 20, 0.95) 0%, rgba(5, 5, 5, 0.95) 100%);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            border-radius: 25px;
+            padding: 50px;
+            animation: scaleIn 0.8s ease-out;
+            backdrop-filter: blur(10px);
+        }
+
+        .comment-form {
+            margin-bottom: 50px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .form-group:nth-child(1) { animation-delay: 0.1s; }
+        .form-group:nth-child(2) { animation-delay: 0.2s; }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 18px 25px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            font-family: inherit;
+            font-size: 16px;
+            background: rgba(30, 30, 30, 0.8);
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #ffffff;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+            transform: scale(1.02);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #777777;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #ffffff 0%, #aaaaaa 100%);
+            color: #000000;
+            border: none;
+            padding: 18px 50px;
+            border-radius: 15px;
+            font-size: 17px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: fadeInUp 0.6s ease-out 0.3s backwards;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(255, 255, 255, 0.5);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-2px) scale(1.02);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .comments-list {
+            display: grid;
+            gap: 25px;
+        }
+
+        .comment-card {
+            background: rgba(30, 30, 30, 0.8);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.4s ease;
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .comment-card:hover {
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateX(10px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .comment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .comment-author {
+            font-weight: 800;
+            color: #ffffff;
+            font-size: 19px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .comment-date {
+            color: #999999;
+            font-size: 13px;
+        }
+
+        .comment-text {
+            color: #cccccc;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .no-comments {
+            text-align: center;
+            color: #777777;
+            padding: 80px 20px;
+            font-style: italic;
+            font-size: 17px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .name {
+                font-size: 40px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-picture {
+                width: 150px;
+                height: 150px;
+            }
+
+            .container {
+                padding: 80px 15px 40px;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body><!-- Navigation Bar -->
+  <nav class="navbar">
+   <div class="nav-container">
+    <div class="nav-brand">
+     MTT
+    </div>
+    <ul class="nav-menu" id="navMenu">
+     <li><a class="nav-link" href="#home"><i class="fas fa-home"></i> Home</a></li>
+     <li><a class="nav-link" href="#education"><i class="fas fa-graduation-cap"></i> Education</a></li>
+     <li><a class="nav-link" href="#skills"><i class="fas fa-code"></i> Skills</a></li>
+     <li><a class="nav-link" href="#projects"><i class="fas fa-rocket"></i> Projects</a></li>
+     <li><a class="nav-link" href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+     <li><a class="nav-link" href="#comments"><i class="fas fa-comments"></i> Comments</a></li>
+    </ul><button class="mobile-menu-btn" id="mobileMenuBtn"> <i class="fas fa-bars"></i> </button>
+   </div>
+  </nav>
+  <div class="main-wrapper">
+   <div class="container"><!-- Header -->
+    <header class="header" id="home">
+     <div class="profile-picture" id="profilePicture"><img src="PF.jpg" alt="Myat Thiha Thu" onerror="this.style.display='none';">
+     </div>
+     <h1 class="name" id="profileName">Myat Thiha Thu(Mitch)</h1>
+     <p class="title" id="profileTitle">IBIT Student at KMUTNB</p>
+    </header><!-- Education Section -->
+    <section class="section" id="education">
+     <h2 class="section-title"><span class="section-icon"><i class="fas fa-graduation-cap"></i></span> Education</h2>
+     <div class="card">
+      <h3><i class="fas fa-university"></i> <span id="educationDegree">IBIT Program at KMUTNB (Currently Studying)</span></h3>
+      <p id="educationSchool">King Mongkut's University of Technology North Bangkok</p>
+      <div class="card-meta"><i class="far fa-clock"></i> <span>Present</span>
+
+     </div>
+     <div class="card">
+      <h3><i class="fas fa-award"></i> University Foundation Year (UFY)</h3>
+      <p>International Leadership University (ILU)</p>
+      <div class="card-meta"><i class="fas fa-check-circle"></i> <span>Completed</span>
+      </div>
+     </div>
+     <div class="card">
+      <h3><i class="fas fa-school"></i> US Grade 12</h3>
+      <p>Myanmar</p>
+      <div class="card-meta"><i class="fas fa-check-circle"></i> <span>Completed</span>
+      </div>
+     </div>
+    </section><!-- Skills Section -->
+    <section class="section" id="skills">
+     <h2 class="section-title"><span class="section-icon"><i class="fas fa-code"></i></span> Skills</h2>
+     <div class="skills-grid">
+      <div class="skill-card"><span class="skill-icon"><i class="fab fa-python"></i></span> Python Programming
+      </div>
+      <div class="skill-card"><span class="skill-icon"><i class="fas fa-comments"></i></span> Fluent English Speaking
+      </div>
+      <div class="skill-card"><span class="skill-icon"><i class="fas fa-pen-fancy"></i></span> English Writing
+      </div>
+     </div>
+    </section><!-- Project Experience Section -->
+    <section class="section" id="projects">
+     <h2 class="section-title"><span class="section-icon"><i class="fas fa-rocket"></i></span> Project Experience</h2>
+     <div class="card">
+      <h3><i class="fas fa-search"></i> Research: Permanent Job vs Internship Job</h3>
+      <p><strong>Role:</strong> Researcher</p>
+      <p>Conducted comprehensive research study examining the differences between permanent employment and internship positions. Successfully collected survey data to analyze key distinctions in job characteristics, responsibilities, and career development opportunities.</p>
+      <div class="card-meta"><i class="fas fa-chart-line"></i> <span>Research Project</span>
+      </div>
+     </div>
+    </section><!-- Contact Section -->
+    <section class="section" id="contact">
+     <h2 class="section-title"><span class="section-icon"><i class="fas fa-address-card"></i></span> Contact</h2>
+     <div class="contact-grid">
+      <div class="contact-item">
+       <div class="contact-icon"><i class="fas fa-envelope"></i>
+       </div>
+       <div class="contact-text">
+        <div class="contact-label">
+         Work Email
+        </div>
+        <div class="contact-value" id="contactEmail">
+         myatthihat@gmail.com
+        </div>
+       </div>
+      </div>
+      <div class="contact-item">
+       <div class="contact-icon"><i class="fas fa-university"></i>
+       </div>
+       <div class="contact-text">
+        <div class="contact-label">
+         School Email
+        </div>
+        <div class="contact-value">
+         s6807012660301email.kmutnb.ac.th
+        </div>
+       </div>
+      </div>
+      <div class="contact-item">
+       <div class="contact-icon"><i class="fas fa-phone"></i>
+       </div>
+       <div class="contact-text">
+        <div class="contact-label">
+         Phone
+        </div>
+        <div class="contact-value" id="contactPhone">
+         062-343-4599
+        </div>
+       </div>
+      </div>
+      <div class="contact-item">
+       <div class="contact-icon"><i class="fas fa-map-marker-alt"></i>
+       </div>
+       <div class="contact-text">
+        <div class="contact-label">
+         Location
+        </div>
+        <div class="contact-value" id="contactLocation">
+         Yaek Tiwanon, Nonthaburi
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Comments Section -->
+    <section class="section" id="comments">
+     <h2 class="section-title"><span class="section-icon"><i class="fas fa-comments"></i></span> Comments</h2>
+     <div class="comments-wrapper">
+      <form class="comment-form" id="commentForm">
+       <div class="form-group"><input type="text" id="commentName" placeholder="Your Name" required>
+       </div>
+       <div class="form-group"><textarea id="commentText" placeholder="Leave a comment..." required></textarea>
+       </div><button type="submit" class="submit-btn" id="submitComment"> <i class="fas fa-paper-plane"></i> Post Comment </button>
+      </form>
+      <div class="comments-list" id="commentsList">
+       <div class="no-comments">
+        No comments yet. Be the first to leave a comment!
+       </div>
+      </div>
+     </div>
+    </section>
+   </div>
+  </div>
+  <script>
+        const defaultConfig = {
+            profile_name: "Myat Thiha Thu(Mitch)",
+            profile_title: "IBIT Student at KMUTNB",
+            education_degree: "IBIT Program at KMUTNB (Currently Studying)",
+            education_school: "King Mongkut's University of Technology North Bangkok",
+            contact_email: "myatthihat@gmail.com",
+            contact_phone: "062-343-4599",
+            contact_location: "Yaek Tiwanon, Nonthaburi"
+        };
+
+        let comments = [];
+
+        async function onConfigChange(config) {
+            document.getElementById('profileName').textContent = config.profile_name || defaultConfig.profile_name;
+            document.getElementById('profileTitle').textContent = config.profile_title || defaultConfig.profile_title;
+            document.getElementById('educationDegree').textContent = config.education_degree || defaultConfig.education_degree;
+            document.getElementById('educationSchool').textContent = config.education_school || defaultConfig.education_school;
+            document.getElementById('contactEmail').textContent = config.contact_email || defaultConfig.contact_email;
+            document.getElementById('contactPhone').textContent = config.contact_phone || defaultConfig.contact_phone;
+            document.getElementById('contactLocation').textContent = config.contact_location || defaultConfig.contact_location;
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [],
+                borderables: [],
+                fontEditable: undefined,
+                fontSizeable: undefined
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["profile_name", config.profile_name || defaultConfig.profile_name],
+                ["profile_title", config.profile_title || defaultConfig.profile_title],
+                ["education_degree", config.education_degree || defaultConfig.education_degree],
+                ["education_school", config.education_school || defaultConfig.education_school],
+                ["contact_email", config.contact_email || defaultConfig.contact_email],
+                ["contact_phone", config.contact_phone || defaultConfig.contact_phone],
+                ["contact_location", config.contact_location || defaultConfig.contact_location]
+            ]);
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities,
+                mapToEditPanelValues
+            });
+        }
+
+        // Navigation functionality
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                if (targetSection) {
+                    targetSection.scrollIntoView({ behavior: 'smooth' });
+                    
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        // Active section highlighting on scroll
+        const sections = document.querySelectorAll('.section, .header');
+        const mainWrapper = document.querySelector('.main-wrapper');
+        
+        mainWrapper.addEventListener('scroll', function() {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (mainWrapper.scrollTop >= sectionTop - 150) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        function renderComments() {
+            const commentsList = document.getElementById('commentsList');
+            
+            if (comments.length === 0) {
+                commentsList.innerHTML = '<div class="no-comments">No comments yet. Be the first to leave a comment!</div>';
+                return;
+            }
+
+            commentsList.innerHTML = comments.map((comment, index) => `
+                <div class="comment-card" style="animation-delay: ${index * 0.1}s">
+                    <div class="comment-header">
+                        <span class="comment-author"><i class="fas fa-user-circle"></i> ${comment.name}</span>
+                        <span class="comment-date"><i class="far fa-calendar"></i> ${comment.date}</span>
+                    </div>
+                    <p class="comment-text">${comment.text}</p>
+                </div>
+            `).join('');
+        }
+
+        document.getElementById('commentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nameInput = document.getElementById('commentName');
+            const textInput = document.getElementById('commentText');
+            const submitBtn = document.getElementById('submitComment');
+            
+            const name = nameInput.value.trim();
+            const text = textInput.value.trim();
+            
+            if (!name || !text) {
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Posting...';
+            
+            setTimeout(() => {
+                const now = new Date();
+                const formattedDate = now.toLocaleDateString('en-US', { 
+                    month: 'short', 
+                    day: 'numeric', 
+                    year: 'numeric' 
+                });
+                
+                comments.unshift({
+                    name: name,
+                    text: text,
+                    date: formattedDate,
+                    timestamp: now.getTime()
+                });
+                
+                nameInput.value = '';
+                textInput.value = '';
+                
+                renderComments();
+                
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Post Comment';
+            }, 500);
+        });
+
+        renderComments();
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b70ba93a6ae1ed9',t:'MTc2NzI1NzAwNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
